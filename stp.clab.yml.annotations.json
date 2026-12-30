@@ -1,0 +1,185 @@
+{
+  "freeTextAnnotations": [
+    {
+      "id": "freeText_title",
+      "text": "Spanning Tree Protocol (RSTP) Lab",
+      "position": {
+        "x": 80,
+        "y": 64
+      },
+      "width": 460,
+      "fontSize": 20,
+      "fontColor": "#f8fafc",
+      "backgroundColor": "transparent",
+      "fontWeight": "bold",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAlign": "center",
+      "fontFamily": "Arial",
+      "roundedBackground": false
+    },
+    {
+      "id": "freeText_subtitle",
+      "text": "MAC-VRF: stp-lan  •  IRB: 10.0.0.1–5/24",
+      "position": {
+        "x": 80,
+        "y": 96
+      },
+      "width": 460,
+      "fontSize": 12,
+      "fontColor": "#94a3b8",
+      "backgroundColor": "transparent",
+      "fontWeight": "normal",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAlign": "center",
+      "fontFamily": "Arial",
+      "roundedBackground": false
+    },
+    {
+      "id": "freeText_root_bridge",
+      "text": "ROOT • Pri 4096",
+      "position": {
+        "x": 84,
+        "y": 158
+      },
+      "width": 112,
+      "fontSize": 11,
+      "fontColor": "#fbbf24",
+      "backgroundColor": "transparent",
+      "fontWeight": "bold",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAlign": "center",
+      "fontFamily": "Arial",
+      "roundedBackground": false
+    }
+  ],
+  "freeShapeAnnotations": [
+    {
+      "id": "freeShape_stp_domain",
+      "shapeType": "rectangle",
+      "position": {
+        "x": 56,
+        "y": 132
+      },
+      "width": 508,
+      "height": 542,
+      "cornerRadius": 18,
+      "fillColor": "#38bdf8",
+      "fillOpacity": 0.04,
+      "borderColor": "#475569",
+      "borderWidth": 1,
+      "borderStyle": "solid",
+      "rotation": 0,
+      "zIndex": -2
+    },
+    {
+      "id": "freeShape_root_bridge",
+      "shapeType": "rectangle",
+      "position": {
+        "x": 84,
+        "y": 150
+      },
+      "width": 112,
+      "height": 132,
+      "cornerRadius": 14,
+      "fillColor": "#f59e0b",
+      "fillOpacity": 0.12,
+      "borderColor": "#f59e0b",
+      "borderWidth": 2,
+      "borderStyle": "dashed",
+      "rotation": 0,
+      "zIndex": -1
+    }
+  ],
+  "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "srl1",
+      "position": {
+        "x": 120,
+        "y": 200
+      },
+      "icon": "router",
+      "iconColor": "#f59e0b",
+      "interfacePattern": "e1-{n}",
+      "box": {
+        "borderColor": "#f59e0b",
+        "borderWidth": 2,
+        "cornerRadius": 12,
+        "textColor": "#fbbf24"
+      }
+    },
+    {
+      "id": "srl2",
+      "position": {
+        "x": 460,
+        "y": 200
+      },
+      "icon": "router",
+      "iconColor": "#38bdf8",
+      "interfacePattern": "e1-{n}",
+      "box": {
+        "borderColor": "#38bdf8",
+        "borderWidth": 1,
+        "cornerRadius": 12
+      }
+    },
+    {
+      "id": "srl3",
+      "position": {
+        "x": 120,
+        "y": 410
+      },
+      "icon": "router",
+      "iconColor": "#38bdf8",
+      "interfacePattern": "e1-{n}",
+      "box": {
+        "borderColor": "#38bdf8",
+        "borderWidth": 1,
+        "cornerRadius": 12
+      }
+    },
+    {
+      "id": "srl4",
+      "position": {
+        "x": 460,
+        "y": 410
+      },
+      "icon": "router",
+      "iconColor": "#38bdf8",
+      "interfacePattern": "e1-{n}",
+      "box": {
+        "borderColor": "#38bdf8",
+        "borderWidth": 1,
+        "cornerRadius": 12
+      }
+    },
+    {
+      "id": "srl5",
+      "position": {
+        "x": 290,
+        "y": 580
+      },
+      "icon": "router",
+      "iconColor": "#38bdf8",
+      "interfacePattern": "e1-{n}",
+      "box": {
+        "borderColor": "#38bdf8",
+        "borderWidth": 1,
+        "cornerRadius": 12
+      }
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {
+    "nodeStyle": "boxed",
+    "gridStyle": "dotted",
+    "gridLineWidth": 0.5
+  }
+}

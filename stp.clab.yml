@@ -1,0 +1,40 @@
+name: stp
+
+# Nokia SR Linux Spanning Tree Protocol (RSTP) Lab
+# srl1 is configured as the STP Root Bridge (bridge-priority 4096).
+# All other switches use default bridge priority (32768) and default link costs.
+topology:
+  nodes:
+    srl1:
+      kind: nokia_srlinux
+      type: ixr-d2l
+      image: ghcr.io/nokia/srlinux:latest
+      startup-config: configs/srl1.cfg
+    srl2:
+      kind: nokia_srlinux
+      type: ixr-d2l
+      image: ghcr.io/nokia/srlinux:latest
+      startup-config: configs/srl2.cfg
+    srl3:
+      kind: nokia_srlinux
+      type: ixr-d2l
+      image: ghcr.io/nokia/srlinux:latest
+      startup-config: configs/srl3.cfg
+    srl4:
+      kind: nokia_srlinux
+      type: ixr-d2l
+      image: ghcr.io/nokia/srlinux:latest
+      startup-config: configs/srl4.cfg
+    srl5:
+      kind: nokia_srlinux
+      type: ixr-d2l
+      image: ghcr.io/nokia/srlinux:latest
+      startup-config: configs/srl5.cfg
+
+  links:
+    - endpoints: [ "srl1:e1-1", "srl2:e1-1" ]
+    - endpoints: [ "srl1:e1-2", "srl3:e1-1" ]
+    - endpoints: [ "srl2:e1-2", "srl4:e1-1" ]
+    - endpoints: [ "srl3:e1-2", "srl4:e1-2" ]
+    - endpoints: [ "srl3:e1-3", "srl5:e1-1" ]
+    - endpoints: [ "srl4:e1-3", "srl5:e1-2" ]
