@@ -8,27 +8,27 @@ topology:
     srl1:
       kind: nokia_srlinux
       type: ixr-d2l
-      image: ghcr.io/nokia/srlinux:latest
+      image: ghcr.io/nokia/srlinux:26.7.2
       startup-config: configs/srl1.cfg
     srl2:
       kind: nokia_srlinux
       type: ixr-d2l
-      image: ghcr.io/nokia/srlinux:latest
+      image: ghcr.io/nokia/srlinux:26.7.2
       startup-config: configs/srl2.cfg
     srl3:
       kind: nokia_srlinux
       type: ixr-d2l
-      image: ghcr.io/nokia/srlinux:latest
+      image: ghcr.io/nokia/srlinux:26.7.2
       startup-config: configs/srl3.cfg
     srl4:
       kind: nokia_srlinux
       type: ixr-d2l
-      image: ghcr.io/nokia/srlinux:latest
+      image: ghcr.io/nokia/srlinux:26.7.2
       startup-config: configs/srl4.cfg
     srl5:
       kind: nokia_srlinux
       type: ixr-d2l
-      image: ghcr.io/nokia/srlinux:latest
+      image: ghcr.io/nokia/srlinux:26.7.2
       startup-config: configs/srl5.cfg
 
   links:

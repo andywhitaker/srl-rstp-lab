@@ -1,6 +1,10 @@
 # Nokia SR Linux Spanning Tree Protocol (RSTP) Lab
 
-A hands-on Containerlab topology demonstrating how to configure **Rapid Spanning Tree Protocol (RSTP)** on **Nokia SR Linux** switches (`ixr-d2l`), elect a deterministic Root Bridge, prevent Layer-2 loops automatically, and watch live failover & recovery in action.
+<a href="https://codespaces.new/andywhitaker/srl-rstp-lab?quickstart=1">
+  <img src="images/run-in-codespaces.svg" width="320" alt="Open in GitHub Codespaces" />
+</a>
+
+A hands-on Containerlab topology demonstrating how to configure **Rapid Spanning Tree Protocol (RSTP)** on **Nokia SR Linux** `26.7.2` (`ghcr.io/nokia/srlinux:26.7.2`) switches (`ixr-d2l`), elect a deterministic Root Bridge, prevent Layer-2 loops automatically, and watch live failover & recovery in action.
 
 - **`srl1`** is elected as the **STP Root Bridge** (`bridge-priority 4096`).
 - **`srl2`–`srl5`** keep the default bridge priority (`32768`).
@@ -33,6 +37,8 @@ Without Spanning Tree, broadcast frames (like ARP) would loop forever and take d
 
 ```text
 .
+├── .devcontainer/
+│   └── devcontainer.json          # GitHub Codespaces devcontainer (Containerlab 0.84.0 + auto-deploy)
 ├── stp.clab.yml                   # Containerlab topology definition
 ├── stp.clab.yml.annotations.json  # Clean, minimal TopoViewer layout & Root Bridge highlight
 ├── configs/                       # Partial SR Linux startup configs (set / ... CLI format)
@@ -41,7 +47,8 @@ Without Spanning Tree, broadcast frames (like ARP) would loop forever and take d
 │   ├── srl3.cfg
 │   ├── srl4.cfg
 │   └── srl5.cfg
-├── images/                        # Topology, convergence, and failover diagrams
+├── images/                        # Diagrams & Codespaces badge
+│   ├── run-in-codespaces.svg
 │   ├── stp-topology.jpg
 │   ├── stp-converged.jpg
 │   └── stp-failover.jpg
@@ -52,17 +59,40 @@ Without Spanning Tree, broadcast frames (like ARP) would loop forever and take d
 
 ## Quick Start
 
-### Deploy the lab
+### Option 1: GitHub Codespaces (1-Click, Auto-Deployed)
+
+<a href="https://codespaces.new/andywhitaker/srl-rstp-lab?quickstart=1">
+  <img src="images/run-in-codespaces.svg" width="320" alt="Open in GitHub Codespaces" />
+</a>
+
+1. Click the **Open in GitHub Codespaces** button above (or open [codespaces.new/andywhitaker/srl-rstp-lab](https://codespaces.new/andywhitaker/srl-rstp-lab?quickstart=1)).
+2. GitHub provisions a slim **4-core / 16 GB RAM / 32 GB storage** Codespace (the smallest Codespaces tier that fits 5× SR Linux `ixr-d2l` nodes), pulls `ghcr.io/nokia/srlinux:26.7.2`, and automatically runs `clab deploy -t stp.clab.yml`.
+3. Once startup completes, verify the nodes with:
+   ```bash
+   clab inspect -t stp.clab.yml
+   ```
+   Or open the **Containerlab** sidebar in VS Code (**TopoViewer**) to view the visual topology with `srl1` highlighted as the Root Bridge.
+4. Log into any switch CLI with:
+   ```bash
+   ssh admin@clab-stp-srl1
+   ```
+   *(Or attach directly via Docker: `docker exec -it clab-stp-srl1 sr_cli`)*
+
+> **Note:** Replace `srl1` with `srl2`–`srl5` as needed. Remember to stop or delete your Codespace when finished to conserve GitHub Codespaces hours.
+
+### Option 2: Run Locally
+
+#### Deploy the lab
 ```bash
 clab deploy -t stp.clab.yml
 ```
 
-### Check running nodes
+#### Check running nodes
 ```bash
 clab inspect -t stp.clab.yml
 ```
 
-### Log into any switch CLI
+#### Log into any switch CLI
 ```bash
 ssh admin@clab-stp-srl1
 ```
@@ -70,7 +100,7 @@ ssh admin@clab-stp-srl1
 
 > **Note:** Replace `srl1` with `srl2`–`srl5` as needed. All commands in the lab exercises below are run **directly from the SR Linux CLI prompt**.
 
-### Destroy the lab when finished
+#### Destroy the lab when finished
 ```bash
 clab destroy -t stp.clab.yml --cleanup
 ```

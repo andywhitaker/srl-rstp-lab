@@ -1,0 +1,18 @@
+{
+  "name": "Nokia SR Linux RSTP Lab",
+  "image": "ghcr.io/srl-labs/containerlab/devcontainer-dind-slim:0.84.0",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "srl-labs.vscode-containerlab"
+      ]
+    }
+  },
+  "onCreateCommand": "until docker info >/dev/null 2>&1; do sleep 1; done && docker pull ghcr.io/nokia/srlinux:26.7.2",
+  "postStartCommand": "until docker info >/dev/null 2>&1; do sleep 1; done && [ \"$(docker ps -q --filter label=containerlab=stp --filter status=running | wc -l)\" -eq 5 ] || sudo clab deploy -t stp.clab.yml --reconfigure"
+}
