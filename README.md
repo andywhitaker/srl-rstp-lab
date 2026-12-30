@@ -80,7 +80,7 @@ Without Spanning Tree, broadcast frames (like ARP) would loop forever and take d
      ```
    *(Or attach directly via Docker: `docker exec -it clab-stp-srl1 sr_cli`)*
 
-> **Note:** Replace `srl1` with `srl2`–`srl5` as needed. Remember to stop or delete your Codespace when finished to conserve GitHub Codespaces hours.
+> **Note:** Replace `srl1` with `srl2`–`srl5` as needed. When finished, stop billing by clicking **Codespaces** (bottom-left) → **Stop Current Codespace** to pause, or **Delete** it at [github.com/codespaces](https://github.com/codespaces) (`clab destroy` alone does not stop the Codespace).
 
 ### Option 2: Run Locally
 
