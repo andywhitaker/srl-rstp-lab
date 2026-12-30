@@ -66,16 +66,18 @@ Without Spanning Tree, broadcast frames (like ARP) would loop forever and take d
 </a>
 
 1. Click the **Open in GitHub Codespaces** button above (or open [codespaces.new/andywhitaker/srl-rstp-lab](https://codespaces.new/andywhitaker/srl-rstp-lab?quickstart=1)).
-2. GitHub provisions a slim **4-core / 16 GB RAM / 32 GB storage** Codespace (the smallest Codespaces tier that fits 5× SR Linux `ixr-d2l` nodes), pulls `ghcr.io/nokia/srlinux:26.7.2`, and automatically runs `clab deploy -t stp.clab.yml`.
-3. Once startup completes, verify the nodes with:
+2. GitHub opens **VS Code directly in your browser** on a slim **4-core / 16 GB RAM / 32 GB storage** Codespace (the smallest Codespaces tier that fits 5× SR Linux `ixr-d2l` nodes). **First launch takes a few minutes** while the bottom startup terminal pulls `ghcr.io/nokia/srlinux:26.7.2` and runs `clab deploy -t stp.clab.yml` to boot all 5 switches.
+3. Once the startup terminal finishes, verify the nodes with:
    ```bash
    clab inspect -t stp.clab.yml
    ```
-   Or open the **Containerlab** sidebar in VS Code (**TopoViewer**) to view the visual topology with `srl1` highlighted as the Root Bridge.
-4. Log into any switch CLI with:
-   ```bash
-   ssh admin@clab-stp-srl1
-   ```
+   Or open the **Containerlab** plugin in the left VS Code sidebar to explore the topology or launch **TopoViewer** (showing `srl1` highlighted as the Root Bridge).
+4. Log into any switch CLI by either:
+   - **Right-clicking a node** in the topology inside the **Containerlab** plugin and selecting **SSH**, or
+   - Running `ssh admin@<node-name>` in the terminal (for example, `ssh admin@clab-stp-srl1`):
+     ```bash
+     ssh admin@clab-stp-srl1
+     ```
    *(Or attach directly via Docker: `docker exec -it clab-stp-srl1 sr_cli`)*
 
 > **Note:** Replace `srl1` with `srl2`–`srl5` as needed. Remember to stop or delete your Codespace when finished to conserve GitHub Codespaces hours.
